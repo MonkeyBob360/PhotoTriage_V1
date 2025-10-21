@@ -1,0 +1,27 @@
+/* --- NOTES.md (not a code file) ---
+
+A few important notes & tips:
+
+1) Info.plist:
+   - Add NSPhotoLibraryUsageDescription and NSPhotoLibraryAddUsageDescription with helpful strings.
+
+2) App Sandboxing:
+   - If you enable App Sandbox, Photos.framework operations still work but ensure entitlements are correctly set if required for other features.
+
+3) Performance:
+   - For very large libraries you may want to fetch asynchronously or page assets. This example fetches all matching assets into memory (PHAsset objects are lightweight).
+
+4) Undo stack:
+   - This example keeps an in-memory undo stack of (asset, album). It only allows undoing of "add to album" actions performed during the app session.
+
+5) Key input:
+   - KeyCatcherView is a straightforward way to capture arrow keys in SwiftUI macOS. It makes itself first responder when created.
+
+6) This Day fetching:
+   - The demo filters in-memory across creationDate month/day. This is simple and correct but could be optimized.
+
+7) Exposing undo status:
+   - In the demo `undoStackIsEmpty` uses private reflection; for production expose a proper public property (e.g., `undoCount`) in `PhotoSorterModel`.
+
+*/
+
